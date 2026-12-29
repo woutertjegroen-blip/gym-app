@@ -1,0 +1,5 @@
+const {chromium,devices,BASE,PREVIEW,FIX,OUT,N}=require('./helpers');const as=require('assert');
+(async()=>{const b=await chromium.launch(),c=await b.newContext({...devices['iPhone 13'],defaultBrowserType:undefined}),p=await c.newPage();p.setDefaultTimeout(6000);await p.clock.install();await p.goto(PREVIEW);await p.click('nav [data-v=workouts]');await p.click('.card [data-a=start][data-id=push]');
+const t=()=>p.textContent('#clock'),sec=s=>s.split(':').reduce((a,x)=>a*60+ +x,0);const a=await t();as(/^00:0\d$/.test(a),a);await p.clock.runFor(3000);const d=await t();as(sec(d)-sec(a)>=2&&sec(d)-sec(a)<=5,a+' '+d);
+await p.clock.fastForward('59:58');await p.clock.runFor(1000);const e=await t();as(/^1:00:0\d$/.test(e),e);await p.click('.hd [data-a=back]');const s=await p.textContent('#bar small');as(/^1:00:\d\d, 0 sets$/.test(s),s);console.log(a,d,e,s);
+await p.setViewportSize({width:320,height:640});await p.click('#bar [data-a=resume]');as((await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=0);await b.close()})().catch(e=>{console.error(e);process.exit(1)});

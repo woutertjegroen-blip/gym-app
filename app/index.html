@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Gym logboek</title>
+<meta name="claude:search" content="Een workoutlogboek voor de telefoon in zwart met blauw. Je bladert door je trainingen, start een schema met een voorstel per oefening en bekijkt grafieken, een jaaroverzicht, metingen en een analyse. Elke oefening heeft een tekening met de getrainde spier in kleur.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gym">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="main"><p class="load">Je logboek wordt geopend…</p></main>
+<div id="rest" hidden></div>
+<div id="bar" hidden></div>
+<nav id="nav"></nav>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/exercises.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
